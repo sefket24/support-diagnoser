@@ -98,11 +98,6 @@ with st.form("diagnosis_form"):
         placeholder='e.g. "Checked the API key, re-generated token, tested in Postman"',
     )
 
-    use_ai = st.checkbox(
-        "Enhance with AI  (requires OPENAI_API_KEY env variable)",
-        value=False,
-    )
-
     submitted = st.form_submit_button(
         "Run Diagnosis",
         type="primary",
@@ -122,9 +117,8 @@ if submitted:
         # Step 1: rules-based diagnosis — always runs, always deterministic
         diagnosis = diagnose(action, error_text, status_code, already_tried)
 
-        # Step 2: optional AI enhancement — improves wording, keeps structure
-        if use_ai:
-            diagnosis = enhance_diagnosis(diagnosis, action, error_text, already_tried)
+        # Step 2: AI enhancement — improves wording, keeps structure
+        diagnosis = enhance_diagnosis(diagnosis, action, error_text, already_tried)
 
     # ── Render structured output ──────────────────────────────────────────────
     # Output is sectioned like a written support response, not a chat reply.
